@@ -6,9 +6,24 @@ Create in main an array of five, and another one of ten integers (initialized). 
 
 
 #include <stdio.h>
-
+void forward(int *arr, int size){
+  if (size == 0)
+  return;
+  printf("%d ", arr[0]);
+  forward(arr + 1, size -1);
+}
+void backward(int *arr, int size){
+  if (size == 0)
+  return;
+  backward(arr + 1, size-1);
+  printf("%d ", arr[0]);
+}
 int main(){
-
-
-  return 0;
+int x[5] = {1,2,3,4,5};
+int y[10] = {1,2,3,4,5,6,7,8,9,10};
+forward(x, 5);
+forward(y, 10);
+backward(x, 5);
+backward(y, 10);
+return 0;
 }

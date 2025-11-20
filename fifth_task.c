@@ -9,9 +9,16 @@ To print for example 1234 in base 10 numeral system first the 1234/10 (123) shou
 
 
 #include <stdio.h>
-
+void numeral(int n, int base){
+  if (n < base){
+  printf("%d", n);
+  return;
+  }
+  numeral(n/base, base);
+  printf("%d", n%base);
+}
 int main(){
-
+numeral(8, 2);
 
   return 0;
 }

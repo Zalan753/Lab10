@@ -22,9 +22,29 @@ Complete the program to print the first 10 elements of the sequences! For arithm
 
 
 #include <stdio.h>
-
+int arit(int n, int start, int diff){
+  if (n == 0){
+    printf("%d ", start);
+    return start;
+  }
+  else{
+    return arit(n-1, start , diff) + diff;
+  }
+}
+int geo(int n, int start, int q){
+  if (n == 0){
+    printf("%d ", start);
+    return start;
+  }
+  else{
+    return geo(n-1, start ,q) * q;
+  }
+}
 int main(){
-
-
+int s1 = 1, s2 = 2, diff = 5, q = 2;
+for(int i = 0; i < 10; i++){
+  printf("%d ", arit(i, s1, diff));
+  printf("%d ", geo(i, s2, q));
+}
   return 0;
 }

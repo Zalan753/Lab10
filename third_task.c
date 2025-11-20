@@ -17,8 +17,9 @@ void print_string_1(char *text) {
 void print_string_2(char *text) {
     if (text[0] == '\0')
         return;
-    putchar(text[0]);
-    print_string_2(text + 1); // !
+    
+    print_string_2(text + 1);
+    putchar(text[0]); // !
 }
 
 
